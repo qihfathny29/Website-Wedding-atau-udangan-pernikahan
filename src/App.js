@@ -10,15 +10,14 @@ import FloatingOrnaments from './components/FloatingOrnaments';
 import ParallaxBackground from './components/ParallaxBackground';
 import Navigation from './components/Navigation';
 import BackToTop from './components/BackToTop';
-import { Heart, Music } from 'lucide-react';
+import MusicPlayer from './components/MusicPlayer';  // ← TAMBAH INI
+import { Heart } from 'lucide-react';
 
 function App() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
   const handleOpenInvitation = () => {
     setIsOpen(true);
-    setIsMusicPlaying(true);
   };
 
   if (!isOpen) {
@@ -36,15 +35,10 @@ function App() {
       {/* NAVIGATION MENU */}
       <Navigation />
       
-      {/* Music Toggle Button - PINDAH KE KIRI BAWAH */}
-      <button 
-        onClick={() => setIsMusicPlaying(!isMusicPlaying)}
-        className="fixed bottom-24 left-4 z-50 p-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
-      >
-        <Music className={`w-5 h-5 ${isMusicPlaying ? 'text-amber-700' : 'text-amber-700 opacity-50'}`} />
-      </button>
+      {/* MUSIC PLAYER - GANTI YANG LAMA DENGAN INI */}
+      <MusicPlayer autoPlay={true} />
 
-      {/* All Sections - TAMBAH ID BUAT NAVIGATION */}
+      {/* All Sections */}
       <section id="home">
         <HeroSection />
       </section>
